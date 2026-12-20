@@ -88,6 +88,23 @@
       <footer><span>Hanna Calculator</span><span>計算結果は利用目的に応じて検算してください。</span></footer>
     </main>
   </div>
+  <button class="api-dock-toggle" id="api-dock-toggle" aria-label="APIウィジェット一覧を開く" aria-expanded="false">☷<span>API</span></button>
+  <aside class="api-dock" id="api-dock" aria-label="APIウィジェット一覧" aria-hidden="true">
+    <div class="api-dock-head"><div><p class="eyebrow">API TOOLBOX</p><h2>ウィジェット一覧</h2></div><button id="api-dock-close" class="icon-button" aria-label="閉じる">×</button></div>
+    <p class="api-dock-note">項目を選ぶと詳細を表示します。</p>
+    <input id="api-search" class="api-search" type="search" placeholder="ウィジェットを検索…" aria-label="ウィジェットを検索">
+    <div id="api-widget-list" class="api-widget-list"></div>
+    <p class="api-count" id="api-count">30 widgets</p>
+  </aside>
+  <div class="api-backdrop" id="api-backdrop"></div>
+  <section class="api-viewer" id="api-viewer" role="dialog" aria-modal="true" aria-labelledby="api-view-title" aria-hidden="true">
+    <div class="api-view-head"><div><p class="eyebrow">API WIDGET</p><h2 id="api-view-title">ウィジェット</h2></div><button id="api-view-close" class="icon-button" aria-label="閉じる">×</button></div>
+    <p id="api-view-description" class="api-view-description"></p>
+    <div id="api-view-controls" class="api-view-controls"></div>
+    <div class="api-output-head"><span>RESULT</span><button id="api-run" class="primary-button">実行・更新</button></div>
+    <pre id="api-output" class="api-output" aria-live="polite">ウィジェットを選択してください。</pre>
+    <p id="api-source" class="api-source"></p>
+  </section>
   <script src="math-engine.js"></script>
   <script src="main.js"></script>
 </body>
