@@ -1,54 +1,94 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9fc">
+  <meta name="description" content="Hanna - 多機能な科学・工学計算機">
+  <title>Hanna | Advanced Calculator</title>
   <link rel="stylesheet" href="main.css">
 </head>
-
 <body>
-  <form name="dentaku">
-    <table>
-      <!-- 液晶画面部分 -->
-      <tr>
-        <td colspan="4">
-          <input type="text" class="display" name="display" value="" disabled>
-        </td>
-      </tr>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Hanna ホーム"><span class="brand-mark">H</span><span>Hanna</span></a>
+      <div class="topbar-meta"><span class="status-dot"></span> Advanced Calculator <span class="version">PREVIEW 1.0</span></div>
+    </header>
 
-      <!-- 上から1段目（7~9＋÷） -->
-      <tr>
-        <td><input type="button" value="7" onclick="get_calc(this)"></td>
-        <td><input type="button" value="8" onclick="get_calc(this)"></td>
-        <td><input type="button" value="9" onclick="get_calc(this)"></td>
-        <td><input type="button" value="÷" class="operator" name="div_btn" onclick="get_calc(this)"></td>
-      </tr>
-        
-      <!-- 上から2段目（4~6＋×） -->
-      <tr>
-        <td><input type="button" value="4" onclick="get_calc(this)"></td>
-        <td><input type="button" value="5" onclick="get_calc(this)"></td>
-        <td><input type="button" value="6" onclick="get_calc(this)"></td>
-        <td><input type="button" value="×" class="operator" name="multi_btn" onclick="get_calc(this)"></td>
-      </tr>
+    <main>
+      <section class="intro">
+        <div><p class="eyebrow">PRECISION TOOLKIT</p><h1>計算を、もっと自由に。</h1><p class="subheading">日常計算から科学・工学計算まで。ひとつの場所に。</p></div>
+        <div class="angle-control"><span>角度単位</span><div class="segmented"><button class="segment active" data-angle="DEG">DEG</button><button class="segment" data-angle="RAD">RAD</button></div></div>
+      </section>
 
-      <!-- 上から3段目（1~3＋-） -->
-      <tr>
-        <td><input type="button" value="1" onclick="get_calc(this)"></td>
-        <td><input type="button" value="2" onclick="get_calc(this)"></td>
-        <td><input type="button" value="3" onclick="get_calc(this)"></td>
-        <td><input type="button" value="-" class="operator" onclick="get_calc(this)"></td>
-      </tr>
+      <nav class="mode-nav" aria-label="計算モード">
+        <button class="mode-tab active" data-mode="calculator">電卓</button>
+        <button class="mode-tab" data-mode="graph">グラフ</button>
+        <button class="mode-tab" data-mode="matrix">行列</button>
+        <button class="mode-tab" data-mode="converter">単位変換</button>
+      </nav>
 
-      <!-- 上から4段目（0/C/=/+) -->
-      <tr>
-        <td><input type="button" value="0" onclick="get_calc(this)"></td>
-        <td><input type="button" value="C" onclick="get_calc(this)"></td>
-        <td><input type="button" value="=" class="equal" onclick="get_calc(this)"></td>
-        <td><input type="button" value="+" class="operator" onclick="get_calc(this)"></td>
-      </tr>
+      <section class="workspace">
+        <section class="panel calculator-panel mode-panel active" id="calculator-panel">
+          <div class="panel-heading"><div><p class="eyebrow">CALCULATOR</p><h2>科学計算機</h2></div><button class="text-button" id="clear-history">履歴を消去</button></div>
+          <div class="calculator-layout">
+            <div class="calculator-main">
+              <div class="display-card">
+                <div class="display-top"><span id="display-mode">STANDARD</span><span id="display-angle">DEG</span></div>
+                <input id="expression" class="expression" type="text" autocomplete="off" spellcheck="false" placeholder="数式を入力…" aria-label="数式">
+                <div class="result-row"><span class="result-label">結果</span><output id="result" aria-live="polite">0</output></div>
+                <p id="error-message" class="error-message" aria-live="polite"></p>
+              </div>
+              <div class="keypad" id="keypad">
+                <button class="key utility" data-insert="(">(</button><button class="key utility" data-insert=")">)</button><button class="key utility" data-insert="^">xʸ</button><button class="key utility" data-action="backspace">⌫</button><button class="key danger" data-action="clear">AC</button>
+                <button class="key function" data-insert="sin(">sin</button><button class="key function" data-insert="cos(">cos</button><button class="key function" data-insert="tan(">tan</button><button class="key function" data-insert="sqrt(">√</button><button class="key function" data-insert="log(">log</button>
+                <button class="key function" data-insert="asin(">sin⁻¹</button><button class="key function" data-insert="acos(">cos⁻¹</button><button class="key function" data-insert="atan(">tan⁻¹</button><button class="key function" data-insert="ln(">ln</button><button class="key function" data-insert="abs(">abs</button>
+                <button class="key" data-insert="7">7</button><button class="key" data-insert="8">8</button><button class="key" data-insert="9">9</button><button class="key operator" data-insert="/">÷</button><button class="key operator" data-insert="%">%</button>
+                <button class="key" data-insert="4">4</button><button class="key" data-insert="5">5</button><button class="key" data-insert="6">6</button><button class="key operator" data-insert="*">×</button><button class="key operator" data-insert="!">n!</button>
+                <button class="key" data-insert="1">1</button><button class="key" data-insert="2">2</button><button class="key" data-insert="3">3</button><button class="key operator" data-insert="-">−</button><button class="key function" data-insert="pi">π</button>
+                <button class="key" data-insert="0">0</button><button class="key" data-insert=".">.</button><button class="key function" data-insert="e">e</button><button class="key operator" data-insert="+">+</button><button class="key equals" data-action="calculate">=</button>
+              </div>
+              <div class="quick-actions"><button id="copy-result" class="secondary-button">結果をコピー</button><button id="use-answer" class="secondary-button">Ans を入力</button><button id="toggle-advanced" class="secondary-button">関数一覧</button></div>
+              <div id="function-reference" class="function-reference hidden"><strong>利用可能な関数</strong><p>sin cos tan asin acos atan · sqrt cbrt · abs · log ln exp · floor ceil round · min max pow</p><p>定数：pi / e / tau / ans　演算子：+ − × ÷ ^ % !</p></div>
+            </div>
+            <aside class="history-card"><div class="history-heading"><h3>計算履歴</h3><span id="history-count">0件</span></div><div id="history-list" class="history-list"><p class="empty-state">計算履歴はまだありません。</p></div></aside>
+          </div>
+        </section>
 
-    </table>
-  </form>
+        <section class="panel mode-panel" id="graph-panel">
+          <div class="panel-heading"><div><p class="eyebrow">FUNCTION PLOTTER</p><h2>関数グラフ</h2></div><span class="soft-tag">y = f(x)</span></div>
+          <div class="tool-card">
+            <label for="graph-expression">関数 f(x)</label><div class="inline-form"><span class="formula-prefix">y =</span><input id="graph-expression" value="sin(x)" spellcheck="false"><button id="plot-graph" class="primary-button">描画</button></div>
+            <div class="range-row"><label>x最小 <input id="x-min" type="number" value="-10" step="1"></label><label>x最大 <input id="x-max" type="number" value="10" step="1"></label><label>サンプル数 <input id="samples" type="number" value="500" min="50" max="3000" step="50"></label></div>
+            <div class="graph-wrap"><canvas id="graph-canvas" aria-label="関数グラフ"></canvas></div><p id="graph-status" class="hint">横軸 x、縦軸 y。グラフは入力した関数から描画します。</p>
+          </div>
+        </section>
+
+        <section class="panel mode-panel" id="matrix-panel">
+          <div class="panel-heading"><div><p class="eyebrow">LINEAR ALGEBRA</p><h2>行列計算</h2></div><span class="soft-tag">2 × 2 / 3 × 3</span></div>
+          <div class="tool-card">
+            <p class="hint">各行をカンマ区切りで入力してください。例：1, 2, 3</p>
+            <div class="matrix-inputs"><label>行列 A<textarea id="matrix-a" rows="3">1, 2
+3, 4</textarea></label><label>行列 B<textarea id="matrix-b" rows="3">5, 6
+7, 8</textarea></label></div>
+            <div class="button-row"><button class="primary-button" data-matrix="add">A + B</button><button class="primary-button" data-matrix="multiply">A × B</button><button class="secondary-button" data-matrix="detA">det(A)</button><button class="secondary-button" data-matrix="transpose">転置 Aᵀ</button></div>
+            <div class="matrix-result"><span class="result-label">計算結果</span><pre id="matrix-result">ここに結果が表示されます。</pre></div>
+          </div>
+        </section>
+
+        <section class="panel mode-panel" id="converter-panel">
+          <div class="panel-heading"><div><p class="eyebrow">UNIT CONVERTER</p><h2>単位変換</h2></div><span class="soft-tag">SI units</span></div>
+          <div class="tool-card converter-card">
+            <label for="unit-category">変換カテゴリ</label><select id="unit-category"><option value="length">長さ</option><option value="mass">質量</option><option value="time">時間</option><option value="area">面積</option><option value="volume">体積</option><option value="speed">速度</option><option value="temperature">温度</option><option value="pressure">圧力</option><option value="energy">エネルギー</option></select>
+            <div class="conversion-grid"><label>変換元<input id="unit-value" type="number" value="1" step="any"><select id="unit-from"></select></label><span class="conversion-arrow">→</span><label>変換先<output id="unit-output">—</output><select id="unit-to"></select></label></div>
+            <p class="hint" id="conversion-note">単位を選択すると自動で変換します。</p>
+          </div>
+        </section>
+      </section>
+      <footer><span>Hanna Calculator</span><span>計算結果は利用目的に応じて検算してください。</span></footer>
+    </main>
+  </div>
+  <script src="math-engine.js"></script>
   <script src="main.js"></script>
 </body>
 </html>
