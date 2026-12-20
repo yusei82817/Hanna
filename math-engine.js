@@ -12,7 +12,7 @@
       if (num) { raw.push({type:"number", value:Number(num[0])}); i += num[0].length; continue; }
       const id = rest.match(/^[a-zA-Z_][a-zA-Z_0-9]*/);
       if (id) { raw.push({type:"id", value:id[0].toLowerCase()}); i += id[0].length; continue; }
-      if ("+-*/^()%!".includes(s[i])) { raw.push({type:s[i], value:s[i]}); i++; continue; }
+      if ("+-*/^()%!,".includes(s[i])) { raw.push({type:s[i], value:s[i]}); i++; continue; }
       throw new Error("使用できない文字: " + s[i]);
     }
     const out = [];
